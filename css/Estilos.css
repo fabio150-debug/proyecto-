@@ -1,0 +1,211 @@
+/* ===========================
+   VARIABLES DE TEMA / DESIGN TOKENS
+   Centralizan colores y espaciados para consistencia global
+   =========================== */
+:root{
+  --grad-marca-desde:#7b1010;   /* Gradiente header: inicio */
+  --grad-marca-hasta:#af2b2b;   /* Gradiente header: fin */
+  --color-acento:#ff7f50;       /* Botones/acentos (CTA) */
+  --texto:#222;                  /* Color base de texto */
+  --fondo:#fafafa;               /* Fondo general claro */
+  --tarjeta:#fff;                /* Fondo de cards */
+  --suave:#444;                  /* Gris para textos secundarios */
+  --insignia-fondo:#ffd39a;      /* Fondo del badge del carrito */
+  --insignia-texto:#7b1010;      /* Texto del badge */
+  --fondo-pie:#070707;           /* (Reservado) footer oscuro */
+
+  --radio:12px;                  /* Radio genérico de bordes */
+  --espacio:16px;                /* Espaciado genérico */
+  --relleno:12px;                /* Padding genérico */
+}
+
+/* ===========================
+   BASE / RESET SUAVE
+   =========================== */
+*{box-sizing:border-box}                 /* Medidas incluyen padding/border */
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Poppins,system-ui,Arial,sans-serif; /* Tipografía */
+  color:var(--texto);
+  background:var(--fondo);
+  line-height:1.5;                                /* Legibilidad */
+}
+a{color:inherit;text-decoration:none}             /* Enlaces heredan color */
+
+/* ===========================
+   HEADER (sticky + brand)
+   =========================== */
+header{
+  position:sticky;top:0;z-index:10;                      /* Siempre visible al hacer scroll */
+  display:flex;align-items:center;justify-content:space-between;gap:var(--espacio);
+  padding:12px 5%;
+  background:linear-gradient(90deg,var(--grad-marca-desde),var(--grad-marca-hasta)); /* Gradiente marca */
+  color:#fff;
+}
+.marca{display:flex;align-items:center;gap:10px}         /* Alinea logo y texto */
+.logo{
+  background:var(--color-acento);color:#fff;font-weight:900;
+  padding:8px 12px;border-radius:8px                     /* Pastilla con el texto SF */
+}
+.titulo{font-weight:900}                                  /* Marca fuerte */
+nav a{margin:0 10px;opacity:.95}                          /* Links con leve transparencia */
+nav a:hover{opacity:1;text-decoration:underline}          /* Feedback hover */
+
+/* Botón del carrito + badge */
+.carrito-boton{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);border:0;padding:8px 12px;
+  border-radius:20px;color:#fff;cursor:pointer
+}
+.badge{
+  background:var(--insignia-fondo);color:var(--insignia-texto);
+  padding:2px 8px;border-radius:10px;font-weight:700
+}
+
+/* ===========================
+   CARRUSEL (slides superpuestos)
+   =========================== */
+.carrusel{position:relative;height:70vh;overflow:hidden} /* Ventana del carrusel */
+
+.banner{
+  position:absolute;inset:0;display:flex;align-items:center;padding:0 8%;
+  opacity:0;visibility:hidden;transform:scale(1.02);     /* Oculto por defecto, con leve zoom */
+  transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+  will-change:opacity, transform;                         /* Hint de performance */
+}
+.fondo-banner{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;z-index:0;display:block; /* Imagen cubre el contenedor */
+}
+.banner::after{
+  content:"";position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:1; /* Overlay para contraste del texto */
+}
+.contenido-banner{
+  position:relative;z-index:2;max-width:680px;color:#fff;
+  padding:18px 22px;border-radius:14px;background:rgba(0,0,0,.28);backdrop-filter:blur(2px) /* Caja “glass” */
+}
+.banner h1{
+  margin:0 0 10px;font-weight:900;font-size:clamp(28px,5vw,56px);
+  line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.7) /* Sombra para legibilidad sobre imagen */
+}
+.banner p{
+  margin:0 0 14px;font-size:clamp(16px,2.4vw,22px);
+  line-height:1.35;color:#f5f7fa;text-shadow:0 2px 6px rgba(0,0,0,.6)
+}
+.banner .btn{
+  display:inline-block;font-weight:800;font-size:clamp(14px,2.2vw,18px);
+  padding:12px 18px;border-radius:999px;background:var(--color-acento);color:#111;box-shadow:0 6px 18px rgba(0,0,0,.25)
+}
+.banner.activo{opacity:1;visibility:visible;transform:scale(1);z-index:2}      /* Slide visible */
+.banner.saliendo{opacity:0;visibility:visible;transform:scale(1.02);z-index:1} /* Slide saliente */
+
+.controles-carrusel{
+  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
+  display:flex;gap:8px;z-index:3
+}
+.controles-carrusel button{
+  width:10px;height:10px;border-radius:50%;border:0;background:#fff;opacity:.6;cursor:pointer /* Dot base */
+}
+.controles-carrusel button[aria-current="true"]{opacity:1;background:var(--color-acento)} /* Dot activo */
+
+/* ===========================
+   GRID + CARDS DE PRODUCTO
+   =========================== */
+.seccion-titulo{text-align:center;margin:32px 0 12px}    /* Título centrado de cada bloque */
+.grid{
+  padding:0 6% 32px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); /* Responsive sin media queries */
+  gap:16px
+}
+.card{
+  background:var(--tarjeta);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06);
+  padding:12px;text-align:center
+}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:8px} /* Imagen recortada uniforme */
+.precio{font-weight:900;color:#2d572c}                    /* Precio resaltado */
+.agregar{
+  margin-top:6px;background:var(--color-acento);color:#fff;border:0;border-radius:20px;padding:8px 12px;cursor:pointer
+}
+
+/* ===========================
+   BLOQUE WELCOME (index)
+   =========================== */
+.header-content{
+  display:flex;justify-content:space-between;align-items:center;padding:0 20px;margin-top:20px;background-color:#f5e6e6;
+}
+.header-txt{flex-basis:50%;margin-right:25px}
+span{color:#a97979;font-size:17px;display:block;margin-bottom:25px;text-align:center;font-weight:bold;padding-top:20px}
+.header-txt h2{font-size:70px;text-transform:capitalize;line-height:1;color:#111419;margin-bottom:35px}
+.header-txt p{font-size:17px;color:#515557;margin-bottom:35px}
+.butons{display:flex}                                      /* Contenedor del botón secundario */
+.btn-1{display:inline-block;padding:13px 25px;background-color:#a97979;margin-right:20px;color:#fff;text-transform:capitalize;margin-bottom:100px;text-align:center}
+.header-img{flex-basis:50%}
+.header-img img{height:550px;border-radius:5px}
+
+/* ===========================
+   TESTIMONIOS
+   =========================== */
+.testimonios{padding:28px 6%;text-align:center}
+.testimonios blockquote{max-width:680px;margin:10px auto;color:var(--suave);font-style:italic}
+
+/* ===========================
+   MODAL CARRITO
+   =========================== */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;justify-content:flex-end} /* Fondo oscurecido */
+.modal.show{display:flex}                                /* Visible cuando .show está presente */
+.panel{background:#fff;width:min(420px,100%);height:100%;display:flex;flex-direction:column} /* Panel lateral */
+.panel-top,.panel-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid #eee
+}
+.panel-bottom{border-top:1px solid #eee;border-bottom:0} /* Bordes arriba/abajo */
+.close{background:transparent;border:0;font-size:18px;cursor:pointer} /* Botón cerrar */
+.lista{flex:1;overflow:auto;padding:12px}                 /* Zona scrollable con las filas del carrito */
+.item{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
+.qty{display:inline-flex;align-items:center;gap:6px}
+.qty button,.del{width:28px;height:28px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer}
+.acciones{display:flex;gap:8px}
+.checkout{
+  background:var(--insignia-fondo);color:var(--insignia-texto);border:0;border-radius:18px;padding:8px 14px;cursor:pointer
+}
+
+/* ===========================
+   FORM CONTACTO
+   =========================== */
+.wrap{max-width:900px;margin:32px auto;padding:0 6%}      /* Contenedor centrado */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}/* 2 columnas */
+.form label{display:flex;flex-direction:column;font-weight:700;gap:6px}
+.form input,.form select,.form textarea{padding:10px;border:1px solid #ddd;border-radius:10px;font:inherit}
+.form textarea{min-height:120px;grid-column:1/-1}         /* Textarea ocupa ambas columnas */
+.row{display:flex;gap:16px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.row button,.row .btn-sec{padding:12px 20px;border-radius:25px;font-weight:600;transition:all .3s ease}
+.row button:hover,.row .btn-sec:hover{background:#d4af37;color:#fff;transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.btn-sec{background:#eee;border:0;border-radius:18px;padding:8px 14px;cursor:pointer}
+
+/* ===========================
+   FOOTER
+   =========================== */
+.footer{background-color:#7b1010;padding:100px 30px}
+.footer-content{display:flex;justify-content:space-between}
+.footer ul{list-style:none}
+.link h5{color:#fff;font-size:13px;margin-bottom:15px;padding-left:40px}
+.link a{color:#aeafaf;display:block;margin-bottom:10px}
+.link a:hover{color:#0a0707}
+.redes-sociales{display:flex;justify-content:center}
+.redes{width:40px;height:40px;object-fit:cover;margin-right:10px;transition:transform .3s ease}
+.redes:hover{transform:scale(1.2)}                          /* Feedback al pasar el mouse */
+
+/* ===========================
+   RESPONSIVE / ACCESIBILIDAD
+   =========================== */
+@media (max-width:768px){
+  nav{display:none}                                         /* Simplificación del header en móvil */
+  .carrusel{height:56vh}                                    /* Carrusel más bajo en pantallas pequeñas */
+  .banner::after{background:rgba(0,0,0,.68)}                /* Overlay un pelín más oscuro para legibilidad */
+  .contenido-banner{padding:16px 18px}
+}
+
+/* Respeta usuarios con sensibilidad a las animaciones */
+@media (prefers-reduced-motion: reduce){
+  .banner{transition:none}                                  /* Quita transiciones si el usuario lo pide */
+}

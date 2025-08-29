@@ -1,0 +1,174 @@
+<!DOCTYPE html> <!-- Documento HTML5 en modo estándar -->
+<html lang="es"> <!-- Idioma del contenido -->
+<head>
+  <meta charset="utf-8" /> <!-- Codificación UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Escala responsive -->
+  <title>SnackFit - Productos</title> <!-- Título de la pestaña -->
+
+  <!-- Fuente Poppins para todo el sitio -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/Estilos.css">
+
+  <!-- (Opcional) Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- HEADER compartido -->
+  <header>
+    <div class="marca">
+      <div class="logo">SF</div>
+      <div class="titulo">SNACKFIT</div>
+    </div>
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="productos.html">PRODUCTOS</a>
+      <a href="contactanos.html">CONTÁCTANOS</a>
+    </nav>
+    <button id="abrir-carrito" class="carrito-boton">
+      <span>Carrito</span><span id="contenido-carrito" class="badge">0</span> <!-- Contador del carrito -->
+    </button>
+  </header>
+
+  <main>
+    <!-- Título de sección -->
+    <section class="seccion-titulo">
+      <h2>Productos destacados</h2>
+      <p>Los más populares</p>
+    </section>
+
+    <!-- Grid de productos (cada card tiene botón "Añadir") -->
+    <section class="grid">
+      <!-- data-nombre y data-precio permiten al JS tomar los valores exactos sin parsear textos -->
+      <article class="card">
+        <img src="img/almendras-tostadas.jpeg" alt="Almendras tostadas" loading="lazy">
+        <h3>Almendras Tostadas</h3>
+        <p class="precio">S/ 12.90</p>
+        <button class="agregar" data-nombre="Almendras Tostadas" data-precio="12.90">Añadir</button>
+      </article>
+
+      <article class="card">
+        <img src="img/avena-miel.jpg" alt="Barra de avena y miel" loading="lazy">
+        <h3>Barra de Avena y Miel</h3>
+        <p class="precio">S/ 6.00</p>
+        <button class="agregar" data-nombre="Barra de Avena y Miel" data-precio="6.00">Añadir</button>
+      </article>
+
+      <article class="card">
+        <img src="img/bolitas-proteinas.jpeg" alt="Bolitas de proteína con chocolate" loading="lazy">
+        <h3>Bolitas de Proteína</h3>
+        <p class="precio">S/ 12.00</p>
+        <button class="agregar" data-nombre="Bolitas de Proteína" data-precio="12.00">Añadir</button>
+      </article>
+
+      <article class="card">
+        <img src="img/mixfrutos.jpg" alt="Mix de frutos secos" loading="lazy">
+        <h3>Mix Frutos Secos</h3>
+        <p class="precio">S/ 7.50</p>
+        <button class="agregar" data-nombre="Mix Frutos Secos" data-precio="7.50">Añadir</button>
+      </article>
+    </section>
+
+    <!-- Ancla de ofertas (enlazada desde el carrusel) -->
+    <section id="ofertas" class="seccion-titulo">
+      <h2>Ofertas especiales</h2>
+      <p>Aprovecha antes de que se acaben</p>
+    </section>
+
+    <!-- Segunda grilla (ofertas) -->
+    <section class="grid">
+      <article class="card">
+        <img src="img/galletas_de_avena.jpg" alt="Galletas de avena" loading="lazy">
+        <h3>Galletas de Avena</h3>
+        <p class="precio">S/ 7.90</p>
+        <button class="agregar" data-nombre="Galletas de Avena" data-precio="7.90">Añadir</button>
+      </article>
+
+      <article class="card">
+        <img src="img/chips-horneados.jpeg" alt="Chips horneados" loading="lazy">
+        <h3>Chips Horneados</h3>
+        <p class="precio">S/ 10.50</p>
+        <button class="agregar" data-nombre="Chips Horneados" data-precio="10.50">Añadir</button>
+      </article>
+
+      <article class="card">
+        <img src="img/pecanas.jpeg" alt="Pecanas" loading="lazy">
+        <h3>Pecanas</h3>
+        <p class="precio">S/ 16.90</p>
+        <button class="agregar" data-nombre="Pecanas" data-precio="16.90">Añadir</button>
+      </article>
+
+      <article class="card">
+        <img src="img/pasas.jpeg" alt="Pasas" loading="lazy">
+        <h3>Pasas</h3>
+        <p class="precio">S/ 15.00</p>
+        <button class="agregar" data-nombre="Pasas" data-precio="15.00">Añadir</button>
+      </article>
+    </section>
+  </main>
+
+  <!-- MODAL DEL CARRITO (compartido) -->
+  <div id="carrito-modal" class="modal" hidden>
+    <div class="panel">
+      <div class="panel-top">
+        <h3>Tu carrito</h3>
+        <div>Items: <strong id="cart-items">0</strong></div>
+        <button class="close" data-close>✕</button>
+      </div>
+      <div id="carrito-lista" class="lista"></div>
+      <div class="panel-bottom">
+        <div>Total: <span id="carrito-total">S/ 0.00</span></div>
+        <div class="acciones">
+          <button id="btn-vaciar">Vaciar</button>
+          <button id="btn-checkout" class="checkout">Pagar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (compartido) -->
+  <footer class="footer">
+    <div class="footer-content conteiner">
+      <div class="link">
+        <h5>SERVICIO</h5>
+        <ul>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Sigue tu pedido</a></li>
+          <li><a href="#">Quiero se parte del team?</a></li>
+          <li><a href="#">Cambios y devoluciones</a></li>
+        </ul>
+      </div>
+
+      <div class="link">
+        <h5>COMPAÑIA</h5>
+        <ul>
+          <li><a href="#">Tabaja con nosotros</a></li>
+          <li><a href="#">¿Quieres revender nuestros productos?</a></li>
+          <li><a href="#">Cambiar de país</a></li>
+          <li><a href="#">Nuestros locales</a></li>
+        </ul>
+      </div>
+
+      <div class="link">
+        <h5>LEGALES</h5>
+        <ul>
+          <li><a href="#">Politicas de garantía</a></li>
+          <li><a href="#">Terminos y condiciones</a></li>
+          <li><a href="#">Politicas de privacidad</a></li>
+          <li><a href="#">Prefencias de cookies</a></li>
+        </ul>
+      </div>
+
+      <div class="redes-sociales">
+        <a href="https://www.facebook.com" target="_blank"><img class="redes" src="./img/icons8-facebook-30.png" alt="Facebook"></a>
+        <a href="https://www.instagram.com" target="_blank"><img class="redes" src="./img/icons8-instagram-30.png" alt="Instagram"></a>
+        <a href="https://www.twitter.com" target="_blank"><img class="redes" src="./img/icons8-twitterx-30.png" alt="Twitter X"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script global -->
+  <script src="js/App.js" defer></script>
+</body>
+</html>

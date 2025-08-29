@@ -1,0 +1,133 @@
+<!DOCTYPE html> <!-- Estándar HTML5 -->
+<html lang="es"> <!-- Idioma del contenido -->
+<head>
+  <meta charset="utf-8" /> <!-- Codificación -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Responsive -->
+  <title>SnackFit - Contáctanos</title> <!-- Título -->
+
+  <!-- Fuente Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/Estilos.css">
+
+  <!-- (Opcional) Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="marca">
+      <div class="logo">SF</div>
+      <div class="titulo">SNACKFIT</div>
+    </div>
+    <nav>
+      <a href="index.html">INICIO</a>
+      <a href="productos.html">PRODUCTOS</a>
+      <a href="contactanos.html">CONTÁCTANOS</a>
+    </nav>
+    <button id="abrir-carrito" class="carrito-boton">
+      <span>Carrito</span><span id="contenido-carrito" class="badge">0</span>
+    </button>
+  </header>
+
+  <!-- CONTENIDO: formulario simple -->
+  <main class="wrap"> <!-- Contenedor centrado con ancho máximo -->
+    <h1>Hablemos</h1>
+    <p>¿Dudas o pedidos especiales? Escríbenos.</p>
+
+    <!-- Form con validaciones básicas HTML5 (required, type) -->
+    <form id="form-contacto" class="form">
+      <label>Nombre
+        <input type="text" id="nombre" required placeholder="Tu nombre">
+      </label>
+      <label>Correo
+        <input type="email" id="email" required placeholder="tucorreo@ejemplo.com">
+      </label>
+      <label>Teléfono
+        <input type="tel" id="telefono" placeholder="+51 999 999 999">
+      </label>
+      <label>Motivo
+        <select id="motivo" required>
+          <option value="">Selecciona…</option>
+          <option value="consulta">Consulta</option>
+          <option value="pedido">Pedido</option>
+          <option value="mayorista">Mayorista</option>
+        </select>
+      </label>
+      <label>Mensaje
+        <textarea id="mensaje" required placeholder="¿Cómo te ayudamos?"></textarea>
+      </label>
+
+      <!-- Botones en fila (se estilizan con .row) -->
+      <div class="row">
+        <button type="submit" class="btn">Enviar</button> <!-- El JS muestra alerta y hace reset() -->
+        <button type="reset" class="btn-sec">Limpiar</button> <!-- Limpia el formulario -->
+      </div>
+    </form>
+  </main>
+
+  <!-- MODAL CARRITO (compartido) -->
+  <div id="carrito-modal" class="modal" hidden>
+    <div class="panel">
+      <div class="panel-top">
+        <h3>Tu carrito</h3>
+        <div>Items: <strong id="cart-items">0</strong></div>
+        <button class="close" data-close>✕</button>
+      </div>
+      <div id="carrito-lista" class="lista"></div>
+      <div class="panel-bottom">
+        <div>Total: <span id="carrito-total">S/ 0.00</span></div>
+        <div class="acciones">
+          <button id="btn-vaciar">Vaciar</button>
+          <button id="btn-checkout" class="checkout">Pagar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (compartido) -->
+  <footer class="footer">
+    <div class="footer-content conteiner">
+      <div class="link">
+        <h5>SERVICIO</h5>
+        <ul>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Sigue tu pedido</a></li>
+          <li><a href="#">Quiero se parte del team?</a></li>
+          <li><a href="#">Cambios y devoluciones</a></li>
+        </ul>
+      </div>
+
+      <div class="link">
+        <h5>COMPAÑIA</h5>
+        <ul>
+          <li><a href="#">Tabaja con nosotros</a></li>
+          <li><a href="#">¿Quieres revender nuestros productos?</a></li>
+          <li><a href="#">Cambiar de país</a></li>
+          <li><a href="#">Nuestros locales</a></li>
+        </ul>
+      </div>
+
+      <div class="link">
+        <h5>LEGALES</h5>
+        <ul>
+          <li><a href="#">Politicas de garantía</a></li>
+          <li><a href="#">Terminos y condiciones</a></li>
+          <li><a href="#">Politicas de privacidad</a></li>
+          <li><a href="#">Prefencias de cookies</a></li>
+        </ul>
+      </div>
+
+      <div class="redes-sociales">
+        <a href="https://www.facebook.com" target="_blank"><img class="redes" src="./img/icons8-facebook-30.png" alt="Facebook"></a>
+        <a href="https://www.instagram.com" target="_blank"><img class="redes" src="./img/icons8-instagram-30.png" alt="Instagram"></a>
+        <a href="https://www.twitter.com" target="_blank"><img class="redes" src="./img/icons8-twitterx-30.png" alt="Twitter X"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS global -->
+  <script src="js/App.js" defer></script>
+</body>
+</html>

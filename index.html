@@ -1,0 +1,173 @@
+<!DOCTYPE html> <!-- Modo estándar para que el navegador use las reglas modernas -->
+<html lang="es"> <!-- Idioma principal del documento, útil para accesibilidad y SEO -->
+<head>
+  <meta charset="utf-8" /> <!-- Soporta acentos/emojis correctamente -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- Responsive en móviles -->
+  <title>SnackFit - Inicio</title> <!-- Título en la pestaña del navegador -->
+
+  <!-- Tipografía principal desde Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos global del sitio -->
+  <link rel="stylesheet" href="css/Estilos.css">
+
+  <!-- (Opcional) Font Awesome si luego quisieras íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER: marca + navegación + carrito -->
+  <header>
+    <div class="marca"> <!-- Logo y nombre de marca -->
+      <div class="logo">SF</div> <!-- Bloque con fondo acento -->
+      <div class="titulo">SNACKFIT</div> <!-- Texto fuerte de branding -->
+    </div>
+
+    <nav> <!-- Navegación a las 3 páginas -->
+      <a href="index.html">INICIO</a>
+      <a href="productos.html">PRODUCTOS</a>
+      <a href="contactanos.html">CONTÁCTANOS</a>
+    </nav>
+
+    <!-- Botón de carrito: el JS actualiza el número (badge) -->
+    <button id="abrir-carrito" class="carrito-boton">
+      <span>Carrito</span><span id="contenido-carrito" class="badge">0</span>
+    </button>
+  </header>
+
+  <!-- CARRUSEL principal (3 banners) -->
+  <section class="carrusel" id="carrusel"> <!-- Contenedor; el JS controla el cambio automático -->
+    <!-- Slide 1 (activo al inicio) -->
+    <div class="banner activo"> <!-- .activo hace visible este slide -->
+      <img class="fondo-banner" src="img/banner/banner.png" alt="Snacks saludables SnackFit" loading="eager"> <!-- Imagen de fondo -->
+      <div class="contenido-banner"> <!-- Caja de textos con leve blur de fondo -->
+        <h1>Snacks saludables, sabor increíble</h1>
+        <p>Sin culpa, solo energía.</p>
+        <a href="productos.html" class="btn">Comprar ahora</a> <!-- CTA hacia productos -->
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="banner">
+      <img class="fondo-banner" src="img/banner/banner2.jpg" alt="Variedad de snacks proteicos SnackFit" loading="lazy">
+      <div class="contenido-banner">
+        <h1>Sabores que motivan</h1>
+        <p>Barras, chips horneados y proteína.</p>
+        <a href="productos.html" class="btn">Ver productos</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="banner">
+      <img class="fondo-banner" src="img/banner/banner1.jpg" alt="Ofertas especiales SnackFit" loading="lazy">
+      <div class="contenido-banner">
+        <h1>Ofertas semanales</h1>
+        <p>Descuentos exclusivos.</p>
+        <a href="productos.html#ofertas" class="btn">Ver ofertas</a> <!-- Ancla a la sección de ofertas -->
+      </div>
+    </div>
+
+    <!-- Controles (puntos) del carrusel; el JS inyecta los botones -->
+    <div class="controles-carrusel" aria-label="Controles"></div>
+  </section>
+
+  <!-- BLOQUE WELCOME / HERO SECUNDARIO -->
+  <section>
+    <div class="header-content conteiner"> <!-- Split 2 columnas: texto + imagen -->
+      <div class="header-txt">
+        <span>Bienvenido a nuestra tienda</span> <!-- Subtítulo pequeño -->
+        <h2>PORQUE ESCOGER SNACKFIT?</h2> <!-- Título grande -->
+        <p>🌱 Porque Snackfit es el snack saludable que combina sabor, energía y nutrición.
+          Hecho con ingredientes naturales, sin culpas y siempre listo para acompañarte.
+          Elige bienestar, elige Snackfit.
+        </p>
+        <div class="butons">
+          <a href="productos.html" class="btn-1">Ver más </a> <!-- Botón secundario -->
+        </div>
+      </div>
+      <div class="header-img">
+        <img src="./img/bolas_proteina.png" alt=""> <!-- Imagen decorativa -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS (bloque simple y centrado) -->
+  <section class="testimonios">
+    <h2>Testimonios</h2>
+    <blockquote>
+      <p>"Los mejores snacks del mercado, naturales y deliciosos."</p>
+      <cite>- Carla M.</cite>
+    </blockquote>
+    <blockquote>
+      <p>"SnackFit me ayuda a mantener una dieta saludable sin sacrificar sabor."</p>
+      <cite>- José R.</cite>
+    </blockquote>
+  </section>
+
+  <!-- MODAL DEL CARRITO (presente en las 3 páginas) -->
+  <div id="carrito-modal" class="modal" hidden> <!-- hidden: oculto por defecto; JS lo muestra -->
+    <div class="panel"> <!-- Panel lateral derecho -->
+      <div class="panel-top"> <!-- Cabecera del panel -->
+        <h3>Tu carrito</h3>
+        <div>Items: <strong id="cart-items">0</strong></div> <!-- Contador interior -->
+        <button class="close" data-close>✕</button> <!-- Botón cerrar; el JS escucha [data-close] -->
+      </div>
+
+      <div id="carrito-lista" class="lista"></div> <!-- Aquí el JS inserta las filas de productos -->
+
+      <div class="panel-bottom"> <!-- Pie con total y acciones -->
+        <div>Total: <span id="carrito-total">S/ 0.00</span></div> <!-- Total en soles -->
+        <div class="acciones">
+          <button id="btn-vaciar">Vaciar</button> <!-- Vacía el carrito -->
+          <button id="btn-checkout" class="checkout">Pagar</button> <!-- Simula compra -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER con enlaces y redes -->
+  <footer class="footer">
+    <div class="footer-content conteiner">
+      <div class="link">
+        <h5>SERVICIO</h5>
+        <ul>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Sigue tu pedido</a></li>
+          <li><a href="#">Quiero se parte del team?</a></li>
+          <li><a href="#">Cambios y devoluciones</a></li>
+        </ul>
+      </div>
+
+      <div class="link">
+        <h5>COMPAÑIA</h5>
+        <ul>
+          <li><a href="#">Tabaja con nosotros</a></li>
+          <li><a href="#">¿Quieres revender nuestros productos?</a></li>
+          <li><a href="#">Cambiar de país</a></li>
+          <li><a href="#">Nuestros locales</a></li>
+        </ul>
+      </div>
+
+      <div class="link">
+        <h5>LEGALES</h5>
+        <ul>
+          <li><a href="#">Politicas de garantía</a></li>
+          <li><a href="#">Terminos y condiciones</a></li>
+          <li><a href="#">Politicas de privacidad</a></li>
+          <li><a href="#">Prefencias de cookies</a></li>
+        </ul>
+      </div>
+
+      <!-- Íconos de redes (el hover se resuelve por CSS) -->
+      <div class="redes-sociales">
+        <a href="https://www.facebook.com" target="_blank"><img class="redes" src="./img/icons8-facebook-30.png" alt="Facebook"></a>
+        <a href="https://www.instagram.com" target="_blank"><img class="redes" src="./img/icons8-instagram-30.png" alt="Instagram"></a>
+        <a href="https://www.twitter.com" target="_blank"><img class="redes" src="./img/icons8-twitterx-30.png" alt="Twitter X"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS de la app (defer: no bloquea el HTML y corre tras parsear el DOM) -->
+  <script src="js/App.js" defer></script>
+</body>
+</html>
